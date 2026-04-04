@@ -12,6 +12,10 @@
 
   <h3 align="center">Finan Smart</h3>
 
+  <h1 align="center">
+    <a href="https://zovyrn-assignment.vercel.app/" target="_blank">https://zovyrn-assignment.vercel.app/</a>
+  </h1>
+
    <div align="center">
      Created and maintained by <b>Mohd Arish Khan</b>
     </div>
