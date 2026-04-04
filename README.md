@@ -1,8 +1,6 @@
 <div align="center">
   <br />
-    <a href="https://youtu.be/dGHFV_RMGag" target="_blank">
-      <img src="https://i.postimg.cc/tJsYLQcP/test1.jpg" alt="Project Banner">
-    </a>
+    <img src="https://i.postimg.cc/tJsYLQcP/test1.jpg" alt="Project Banner">
   
   <br />
 
@@ -15,7 +13,7 @@
   <h3 align="center">Finan Smart</h3>
 
    <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/@albertmends" target="_blank"><b>Your YouTube Channel</b></a>. Join the community!
+     Created and maintained by <b>Mohd Arish Khan</b>
     </div>
 </div>
 
@@ -28,19 +26,11 @@
 5. 🕸️ [Assets & Code](#snippets)
 6. 🚀 [More](#more)
 
-## 🚨 Tutorial
-
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@albertmends/videos" target="_blank"><b>Code with Albert</b></a>.
-
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
 
 ## <a name="introduction">🤖 Introduction</a>
 
 Built with the latest Next.js and TypeScript, Finan Smart is an advanced AI financial advice tool. It allows users to input their income, expenses, and budgets, and receive personalized financial advice based on their financial data. This project is perfect for those looking to learn how to integrate AI-driven insights and financial management into a Next.js application.
 
-If you're getting started and need assistance or face any bugs, join our active Discord community. It's a place where people help each other out.
-
-<a href="https://discord.com/channels/1221368900579754074/1221368901162631243" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e"  /></a>
 
 ## <a name="tech-stack">⚙️ Tech Stack</a>
 
@@ -74,7 +64,7 @@ Make sure you have the following installed on your machine:
 **Cloning the Repository**
 
 ```bash
-git clone https://github.com/mendsalbert/ai-finance-trackingt.git
+git clone https://github.com/mohdarishkhan/ai-finance-tracking.git
 cd ai-finance-tracking
 ```
 
@@ -88,7 +78,7 @@ npm install
 
 **Set Up Environment Variables**
 
-Create a new file named `.env` in the root of your project and add the following content:
+Create a new file named `.env.local` in the root of your project and add the following content:
 
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=p
@@ -98,13 +88,59 @@ NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
 NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
 NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/
 NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/
-NEXT_PUBLIC_OPENAI_API_KEY=
+OPENAI_API_KEY=
 
 NEXT_PUBLIC_DATABASE_URL=
 
 ```
 
-Replace the placeholder values with your actual OpenAI credentials. You can obtain these credentials by signing up on the [OpenAI website](https://openai.com/).
+Replace the placeholder values with your actual credentials. You can obtain OpenAI credentials by signing up on the [OpenAI website](https://openai.com/).
+
+## API Documentation
+
+### POST /api/financial-advice
+
+Generates short, personalized financial advice based on budget, income, and expense totals.
+
+Request body:
+
+```json
+{
+  "totalBudget": 1200,
+  "totalIncome": 3000,
+  "totalSpend": 850
+}
+```
+
+Success response (`200`):
+
+```json
+{
+  "advice": "Your expenses are controlled relative to your income. Keep a fixed savings percentage and review discretionary spending weekly to improve consistency."
+}
+```
+
+Validation error (`400`):
+
+```json
+{
+  "error": "Invalid payload. totalBudget, totalIncome, totalSpend must be numbers."
+}
+```
+
+Rate limit error (`429`):
+
+```json
+{
+  "error": "Too many requests. Please try again later."
+}
+```
+
+Current rate limit:
+
+- 10 requests per minute per IP address
+- Limit metadata is returned using `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers
+- When limited, `Retry-After` is returned in seconds
 
 **Running the Project**
 
@@ -114,10 +150,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
 
-## <a name="snippets">🕸️ Assets & Code</a>
 
-The repository includes all the assets and code you need to get started with Finan Smart. Follow along with our YouTube tutorial for a step-by-step guide.
 
-## <a name="more">🚀 More</a>
 
-For more information and additional resources, check out our YouTube channel and join our Discord community for support and discussions.
