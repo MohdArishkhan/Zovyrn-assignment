@@ -12,13 +12,11 @@
 
   <h3 align="center">Finan Smart</h3>
 
+  <h2 align="center">Live Demo</h2>
+
   <h1 align="center">
     <a href="https://zovyrn-assignment.vercel.app/" target="_blank">https://zovyrn-assignment.vercel.app/</a>
   </h1>
-
-   <div align="center">
-     Created and maintained by <b>Mohd Arish Khan</b>
-    </div>
 </div>
 
 ## 📋 <a name="table">Table of Contents</a>
